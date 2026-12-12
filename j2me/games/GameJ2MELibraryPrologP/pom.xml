@@ -1,0 +1,192 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>GameJ2MELibraryPOMProlog</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>GameJ2MELibraryPOMProlog</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        NoGyroSensorLibrary
+
+        -->
+        <!--<module>../../android/AndroidUtilJavaLibraryPrologM</module>-->
+
+        <module>../../../allbinary_src/security/SimpleCryptLibraryPrologM</module>
+        <!--
+        <module>../../../../working_thirdpartyprolog/security/BouncyCastleDESJavaLibraryPrologM</module>
+        <module>../../../../working_thirdpartyprolog/communication/XmlRpc/XmlRpcJavaLibraryPrologM</module>
+        -->
+        <module>../../../allbinary_src/TokenizerJavaLibraryPrologM</module>
+        <module>../../../allbinary_src/security/BasicSecurityJavaLibraryPrologM</module>
+        <!--<module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibraryPrologM</module>-->
+        <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibraryPrologM</module>
+        <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibraryPrologM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryPrologM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibraryPrologM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryPrologM</module>
+
+        <module>../../DebugJavaLibraryPrologM</module>             
+        <module>../../ResourceLibraryPrologM</module>
+        <module>../../ResourceJ2MEJavaLibraryPrologM</module>
+        <!--<module>../../AndroidResourceLibraryPrologM</module>-->
+        <!--<module>../../../allbinary_src/hardware/AndroidSystemJavaLibraryPrologM</module>-->
+
+        <module>../../../game/behavior/ArtificialIntelligenceLibraryPrologM</module>
+
+        <module>../../media/graphics/PlatformNullImageJavaLibraryPrologM</module>
+        <module>../../media/graphics/ImageCacheBaseJ2MEJavaLibraryPrologM</module>
+        <module>../../media/graphics/ImageCacheJ2MEJavaLibraryPrologM</module>
+        <module>../../../graphics/opengl/OpenGLJ2MENoneJavaLibraryPrologM</module>
+        <module>../../../graphics/opengl/OpenGLNoneJavaLibraryPrologM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOtherJavaLibraryPrologM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOther2JavaLibraryPrologM</module>
+        <module>../../../graphics/opengl/OpenGLESBaseJ2MEJavaLibraryPrologM</module>
+
+        <module>../../media/graphics/animation/AnimationLibraryPrologM</module>
+        <module>../../media/graphics/animation/RotationAnimationJavaLibraryPrologM</module>
+
+        <module>../../games/GameInputLibraryPrologM</module>
+
+        <module>../../games/GameScoresBaseJavaLibraryPrologM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryPrologM</module>
+
+        <module>../../statistics/ApplicationStatisticsHTMLLibraryPrologM</module>
+        <!--
+        <module>../../games/GameConfigurationHTMLJavaLibraryPrologM</module>
+        -->
+        <module>../../games/GameConfigurationJ2MEJavaLibraryPrologM</module>   
+        <module>../../games/GameConfigurationJavaLibraryPrologM</module>
+
+        <module>../../games/GameIntermissionLibraryPrologM</module>
+
+        <module>../../GroupLibraryPrologM</module>
+
+        <module>../../input/NoSensorJavaLibraryPrologM</module>
+
+        <module>../../input/AllBinarySensorJavaLibraryPrologM</module>
+
+        <module>../../input/platform/me/GameInputMEJavaLibraryPrologM</module>
+        <module>../../input/platform/me/GameInputMEKeyOnlyJavaLibraryPrologM</module>
+        <module>../../input/platform/me/GameInputMEMotionJavaLibraryPrologM</module>
+        <module>../../input/platform/pc/GameInputPCBaseJavaLibraryPrologM</module>
+        <module>../../input/platform/pc/GameInputPCJavaLibraryPrologM</module>
+        <module>../../input/platform/pc/GameInputPCKeyOnlyJavaLibraryPrologM</module>
+        <module>../../input/platform/pc/GameInputPCMotionJavaLibraryPrologM</module>
+        <module>../../input/platform/pc/GameInputSwtJavaLibraryPrologM</module>
+
+        <module>../../input/AllBinaryGyroSensorJavaLibraryPrologM</module>
+        <module>../../input/MotionGestureJavaLibraryPrologM</module>
+        
+        <module>../../input/MotionGestureBaseJavaLibraryPrologM</module>
+
+        <module>../../games/GameInputPersistanceLibraryPrologM</module>
+        <module>../../games/GameInputNoPersistanceLibraryPrologM</module>
+        
+        <module>../../lib/VectorThreeDimensionalLibraryPrologM</module>
+        <module>../../input/AllBinaryAccelerometerSensorJavaLibraryPrologM</module>
+        <module>../../input/NoGyroSensorJavaLibraryPrologM</module>
+        <module>../../input/JSEGyroSensorJavaLibraryPrologM</module>
+        <!--
+        <module>../../input/android/</module>
+        <module>../../input/platform/android/GameInputAndroidBaseJavaLibraryPrologM</module>
+        -->
+
+        <module>../../media/sound/BasicPlayerJavaLibraryPrologM</module>
+        <module>../../media/sound/BasicPlayerMIDP2JavaLibraryPrologM</module>
+        <module>../../media/sound/NoPlayerJavaLibraryPrologM</module>
+        <module>../../media/sound/SoundJ2MELibraryPrologM</module>
+
+        <module>../../media/motion/AllBinaryVibrationJavaLibraryPrologM</module>
+        <module>../../media/motion/NoVibrateJavaLibraryPrologM</module>
+        <!--<module>../../media/motion/VibrateAndroidJavaLibraryPrologM</module>-->
+
+        <module>../../media/graphics/NullCustomUIJavaLibraryPrologM</module>
+        <module>../../media/graphics/NullCustomUIBaseJavaLibraryPrologM</module>
+
+        <module>../../media/graphics/FormValidationJavaLibraryPrologM</module>
+        
+        <module>../../media/graphics/FormJavaLibraryPrologM</module>
+        <module>../../media/graphics/FormBaseJavaLibraryPrologM</module>
+        <!--
+        <module>../../media/graphics/FormJMEJavaLibraryPrologM</module>
+        -->
+        <module>../../../j2me/media/graphics/FormJMEJavaLibraryPrologM</module>
+
+        <module>../../media/graphics/animation/AnimationResourceJavaLibraryPrologM</module>
+        <module>../../media/graphics/animation/TransitionAnimationJavaLibraryPrologM</module>
+        <module>../../media/graphics/animation/NoTransitionAnimationJavaLibraryPrologM</module>
+        <!--
+        AndroidTransitionAnimationJavaLibraryM
+        -->
+        <module>../../media/graphics/animation/GameAnimationJavaLibraryPrologM</module>
+        <module>../../games/GameResourceJavaLibraryPrologM</module>
+        <module>../../games/GameSoundsJavaLibraryPrologM</module>
+
+        <module>../../input/TouchInputLibraryPrologP</module>
+
+        <module>../../media/MediaDataPrologM</module>
+        <module>../../media/sound/NotDeviceSpecificNoMediaMIDP1LibraryPrologM</module>
+
+        <module>../../../allbinary_src/content/ContentNoneJavaLibraryPrologM</module>
+        <!--<module>../../../allbinary_src/content/ContentAndroidJavaLibraryPrologM</module>-->
+
+        <module>../../games/GameConfigurationFormJavaLibraryPrologM</module>
+
+        <module>../../FullScreenNoneJavaLibraryPrologM</module>
+        <!--
+        <module>../../FullScreenJavaLibraryPrologM</module>
+        -->
+
+        <module>../../../physics/VelocityLibraryPrologM</module>
+
+        <module>../../games/weapon/SoundsBasicWeaponsJavaLibraryPrologM</module>
+
+        <module>../../lib/TrigJ2MELibraryPrologM</module>
+
+        <module>../../media/graphics/geography/map/LayerPlacementLibraryPrologM</module>
+        <module>../../media/graphics/layer/AllBinaryLayerJavaLibraryPrologM</module>
+
+        <module>../../ScreenCaptureNoneJavaLibraryPrologM</module>
+        
+        <module>../licensing/GameLicensingNullJavaLibraryPrologM</module>
+        
+        <module>../../business/advertisement/AllBinaryAdvertisementClientJavaLibraryPrologM</module>
+        <module>../../business/advertisement/AdvertisementClientNoneJavaLibraryPrologM</module>
+
+        <module>../GameNotificationJavaLibraryPrologM</module>
+
+        <module>../../../graphics/opengl/NoSWTJavaLibraryPrologM</module>
+        <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibraryPrologM</module>
+        <module>../SWTJavaLibraryPrologM</module>
+        <module>../GameJ2MELibraryPrologM</module>
+        
+        <!--
+        <module>../GameJ2MEOptionalLibraryPOPrologM</module>
+        -->
+    
+    </modules>
+
+</project>
+

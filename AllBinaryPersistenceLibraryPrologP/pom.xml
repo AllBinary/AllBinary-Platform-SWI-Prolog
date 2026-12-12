@@ -1,0 +1,59 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPersistenceLibraryPProlog</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPersistenceLibraryPProlog</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        
+        <!--
+        -->
+        <module>../allbinary_src/cache/AllBinaryCacheLibraryPrologM</module>
+        <module>../allbinary_src/PermutationsJavaLibraryPrologM</module>
+        <module>../allbinary_src/logic/BasePreloaderFileJavaLibraryPrologM</module>
+        <module>../allbinary_src/logic/data/file/FileJavaLibraryPrologM</module>
+        <module>../allbinary_src/logic/data/file/FileJ2SEJavaLibraryPrologM</module>
+        <!--<module>../allbinary_src/data/DataJavaLibraryPrologM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileUnamedJavaLibraryPrologM</module>-->
+        <!--<module>../allbinary_src/logic/data/file/FileAdvancedJavaLibraryPrologM</module>-->
+        <!--<module>../allbinary_src/PreLoaderJavaLibraryPrologM</module>-->
+        <!--<module>../allbinary_src/FileInitInfoJavaLibraryPrologM</module>-->
+        <!--<module>../allbinary_src/PreLoaderFileJavaLibraryPrologM</module>-->
+        <!--<module>../allbinary_src/PreLoaderLicenseJavaLibraryPrologM</module>-->
+        <module>../j2me/PCResourceLibraryPrologM</module>
+        <module>../j2me/ProgressJ2MEJavaLibraryPrologM</module>
+        <module>../allbinary_src/licensing/ClientInfoBaseJavaLibraryPrologM</module>
+        <!--<module>../allbinary_src/licensing/RemoteXmlRpcJavaLibraryPrologM</module>-->
+        <!--<module>../allbinary_src/licensing/LicenseClientJavaLibraryPrologM</module>-->
+
+        <!--
+        <module>../allbinary_src/PreLoaderLicenseJavaLibraryPrologM</module>
+        -->
+    </modules>
+
+</project>
+

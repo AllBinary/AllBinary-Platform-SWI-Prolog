@@ -1,0 +1,79 @@
+% Generated Code Do Not Modify
+
+jclass('JcTsUtil', 'JObject', [], [], ['instance' = null], 'org.allbinary', class).
+
+jmethod('JcTsUtil', s, jclinit, [],
+    [nop,
+        set(sf('JcTsUtil', 'instance'), new('JcTsUtil', []))]).
+
+jmethod('JcTsUtil', s, jnew, [],
+    [ret(alloc('JcTsUtil', jinit_JcTsUtil, [], false))]).
+
+jmethod('JcTsUtil', i, jinit_JcTsUtil, [],
+    [do(nv(this, 'JObject', jinit_JObject, []))]).
+
+    
+jmethod('JcTsUtil', s, jm_getInstance, [],
+    [nop,
+        ret(sf('JcTsUtil', 'instance'))]).
+
+    
+jmethod('JcTsUtil', i, jm_hashCode, [l_anyType],
+    [nop,
+        ret(send(l_anyType, jm_hashCode, []))]).
+
+    
+jmethod('JcTsUtil', i, jm_waitFor, [l_any, l_timeoutMillis],
+    [nop,
+        local(l_anyType, l_any),
+        do(send(l_anyType, jm_wait, [l_timeoutMillis]))]).
+
+    
+jmethod('JcTsUtil', i, jm_getRecord, [l_anyType, l_recordId],
+    [nop,
+        ret(newarr([0], 0))]).
+
+    
+jmethod('JcTsUtil', i, jm_compareTo, [l_a, l_b],
+    [nop,
+        ret(send(l_a, jm_compareTo, [l_b]))]).
+
+    
+jmethod('JcTsUtil', i, jm_equalIgnoreCase, [l_a, l_b],
+    [nop,
+        ret(send(l_a, jm_equalsIgnoreCase, [l_b]))]).
+
+    
+jmethod('JcTsUtil', i, jm_equalsNotstring, [l_anyType, l_object2],
+    [nop,
+        ret(send(l_anyType, jm_equals, [l_object2]))]).
+
+    
+jmethod('JcTsUtil', i, jm_toNumberFromChar, [l_value],
+    [nop,
+        ret(conv(i, l_value))]).
+
+    
+jmethod('JcTsUtil', i, jm_toNumber, [l_value],
+    [nop,
+        ret(l_value)]).
+
+    
+jmethod('JcTsUtil', i, jm_getByteArray, [l_string],
+    [nop,
+        ret(send(l_string, jm_getBytes, []))]).
+
+    
+jmethod('JcTsUtil', i, jm_isItemListener, [l_owner],
+    [nop,
+        ret(false)]).
+
+    
+jmethod('JcTsUtil', i, jm_printAvailableMethods, [l_anyType],
+    [nop]).
+
+    
+jmethod('JcTsUtil', i, jm_gc, [],
+    [nop,
+        do(scall('JcSystem', jm_gc, []))]).
+

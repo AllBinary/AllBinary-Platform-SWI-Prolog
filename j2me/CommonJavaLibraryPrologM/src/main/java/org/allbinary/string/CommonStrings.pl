@@ -1,0 +1,71 @@
+% Generated Code Do Not Modify
+
+jclass('JcCommonStrings', 'JObject', [], [f_EMPTY = null, f_CREATE_IMAGE = null, f_PLEASE_WAIT = null, f_PLEASE_WAIT_FOR_SERVER = null, f_PERIODS = null, f_LOADING = null, f_CONSTRUCTOR = null, f_START = null, f_END = null, f_EXCEPTION = null, f_EXCEPTION_LABEL = null, f_CLEANUP = null, f_INIT = null, f_CLOSE = null, f_UP = null, f_DOWN = null, f_LEFT = null, f_RIGHT = null, f_DIRECTION_NAME = null, f_CREATE = null, f_REMOVE = null, f_UPDATE = null, f_DELETE = null, f_delete = null, f_LOAD = null, f_SAVE = null, f_ADD = null, f_DROP = null, f_INSERT = null, f_VISIT = null, f_START_METHOD_NAME = null, f_END_METHOD_NAME = null, f_GET = null, f_PROCESS = null, f_GET_INSTANCE = null, f_GET_LIST = null, f_RUN = null, f_START_RUNNABLE = null, f_RUNNING = null, f_END_RUNNABLE = null, f_DISABLE = null, f_ENABLE = null, f_SUCCESS = null, f_FAILURE = null, f_NOT_IMPLEMENTED = null, f_UNKNOWN = null, f_ON_EVENT = null, f_IS_VALID = null, f_TOSTRING = null, f_ADD_LISTENER = null, f_REMOVE_LISTENER = null, f_SIZE = null], ['instance' = null], 'org.allbinary.string', class).
+
+jmethod('JcCommonStrings', s, jclinit, [],
+    [nop,
+        set(sf('JcCommonStrings', 'instance'), new('JcCommonStrings', []))]).
+
+jmethod('JcCommonStrings', s, jnew, [],
+    [ret(alloc('JcCommonStrings', jinit_JcCommonStrings, [], false))]).
+
+jmethod('JcCommonStrings', i, jinit_JcCommonStrings, [],
+    [do(nv(this, 'JObject', jinit_JObject, [])),
+        set(fld(this, f_EMPTY), "Empty"),
+        set(fld(this, f_CREATE_IMAGE), "createImage"),
+        set(fld(this, f_PLEASE_WAIT), "Please Wait"),
+        set(fld(this, f_PLEASE_WAIT_FOR_SERVER), "Please Wait Getting Data From Server..."),
+        set(fld(this, f_PERIODS), "..."),
+        set(fld(this, f_LOADING), "Loading..."),
+        set(fld(this, f_CONSTRUCTOR), "Constructor"),
+        set(fld(this, f_START), "Start"),
+        set(fld(this, f_END), "End"),
+        set(fld(this, f_EXCEPTION), "Exception"),
+        set(fld(this, f_EXCEPTION_LABEL), "Exception: "),
+        set(fld(this, f_CLEANUP), "cleanup"),
+        set(fld(this, f_INIT), "init"),
+        set(fld(this, f_CLOSE), "close"),
+        set(fld(this, f_UP), "up"),
+        set(fld(this, f_DOWN), "down"),
+        set(fld(this, f_LEFT), "left"),
+        set(fld(this, f_RIGHT), "right"),
+        set(fld(this, f_DIRECTION_NAME), arr([fld(this, f_DOWN), fld(this, f_LEFT), fld(this, f_RIGHT), fld(this, f_UP)])),
+        set(fld(this, f_CREATE), "Create"),
+        set(fld(this, f_REMOVE), "Remove"),
+        set(fld(this, f_UPDATE), "Update"),
+        set(fld(this, f_DELETE), "Delete"),
+        set(fld(this, f_delete), "delete"),
+        set(fld(this, f_LOAD), "load"),
+        set(fld(this, f_SAVE), "save"),
+        set(fld(this, f_ADD), "Add"),
+        set(fld(this, f_DROP), "Drop"),
+        set(fld(this, f_INSERT), "Insert"),
+        set(fld(this, f_VISIT), "visit"),
+        set(fld(this, f_START_METHOD_NAME), fld(this, f_START)),
+        set(fld(this, f_END_METHOD_NAME), "end"),
+        set(fld(this, f_GET), "get"),
+        set(fld(this, f_PROCESS), "process"),
+        set(fld(this, f_GET_INSTANCE), "getInstance"),
+        set(fld(this, f_GET_LIST), "getList"),
+        set(fld(this, f_RUN), "run"),
+        set(fld(this, f_START_RUNNABLE), "Start Runnable"),
+        set(fld(this, f_RUNNING), "Running"),
+        set(fld(this, f_END_RUNNABLE), "End Runnable"),
+        set(fld(this, f_DISABLE), "disable"),
+        set(fld(this, f_ENABLE), "enable"),
+        set(fld(this, f_SUCCESS), "Command Success"),
+        set(fld(this, f_FAILURE), "Command Failed"),
+        set(fld(this, f_NOT_IMPLEMENTED), "Not Implemented"),
+        set(fld(this, f_UNKNOWN), "Unknown"),
+        set(fld(this, f_ON_EVENT), "onEvent"),
+        set(fld(this, f_IS_VALID), "isValid"),
+        set(fld(this, f_TOSTRING), "toString"),
+        set(fld(this, f_ADD_LISTENER), "addListener"),
+        set(fld(this, f_REMOVE_LISTENER), "removeListener"),
+        set(fld(this, f_SIZE), "size")]).
+
+    
+jmethod('JcCommonStrings', s, jm_getInstance, [],
+    [nop,
+        ret(sf('JcCommonStrings', 'instance'))]).
+

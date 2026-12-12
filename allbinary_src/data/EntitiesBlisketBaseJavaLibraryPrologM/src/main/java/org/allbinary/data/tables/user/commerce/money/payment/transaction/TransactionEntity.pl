@@ -1,0 +1,71 @@
+% Generated Code Do Not Modify
+
+jclass('JcTransactionEntity', 'JcAbSqlBean', ['JcTransactionEntityInterface'], [f_logUtil_TransactionEntity = null, f_tableName_TransactionEntity = null], [], 'org.allbinary.data.tables.user.commerce.money.payment.transaction', class).
+
+jmethod('JcTransactionEntity', s, jclinit, [],
+    [nop,
+        do(scall('JcAbSqlBean', jclinit, []))]).
+
+    
+jmethod('JcTransactionEntity', s, jnew, [],
+    [ret(alloc('JcTransactionEntity', jinit_JcTransactionEntity, [], false))]).
+
+jmethod('JcTransactionEntity', i, jinit_JcTransactionEntity, [],
+    [nop,
+        do(nv(this, 'JcAbSqlBean', jinit_JcAbSqlBean, [new('JcUserDbInitInfo', [])])),
+        set(fld(this, f_logUtil_TransactionEntity), scall('JcLogUtil', jm_getInstance, [])),
+        set(fld(this, f_tableName_TransactionEntity), "vtrans"),
+        do(send(this, jm_setTableName, [fld(this, f_tableName_TransactionEntity)]))]).
+
+    
+jmethod('JcTransactionEntity', i, jm_remove, [l_userName, l_orderNumber],
+    [nop,
+        try([
+            local(l_whereHashMap, send(scall('JcStdUtil', jm_getInstance, []), jm_createHashMap, [])),
+            do(send(l_whereHashMap, jm_put, [sf('JcOrderData', 'ID'), l_orderNumber])),
+            do(send(l_whereHashMap, jm_put, [sf('JcUserData', 'USERNAME'), l_userName])),
+            do(sup(this, 'JcAbSqlBean', jm_deleteWhere, [l_whereHashMap])),
+            if(send(sf('JcLogConfigTypes', 'LOGGING'), jm_contains, [fld(scall('JcLogConfigTypeFactory', jm_getInstance, []), f_SQLLOGGING)]), [
+                do(send(fld(this, f_logUtil_TransactionEntity), jm_putF, [fld(fld(this, f_commonStrings), f_SUCCESS), this, "remove"]))], [])], [c(['JcException'], l_e, [
+            if(send(sf('JcLogConfigTypes', 'LOGGING'), jm_contains, [fld(scall('JcLogConfigTypeFactory', jm_getInstance, []), f_SQLLOGGING)]), [
+                do(send(fld(this, f_logUtil_TransactionEntity), jm_put, [fld(fld(this, f_commonStrings), f_FAILURE), this, "remove", l_e]))], [])])], none)]).
+
+    
+jmethod('JcTransactionEntity', i, jm_add, [l_userName, l_orderNumber, l_paymentTransactionInterface],
+    [nop,
+        try([
+            local(l_values, new('JcBasicArrayListD', [])),
+            do(send(l_values, jm_add, [l_orderNumber])),
+            do(send(l_values, jm_add, [l_userName])),
+            do(send(l_values, jm_addAllList, [send(l_paymentTransactionInterface, jm_toVector, [])])),
+            local(l_calendar, scall('JcCalendar', jm_getInstance, [])),
+            local(l_time, rt(newString, [send(send(l_calendar, jm_getTimeInMillis, []), jm_toString, [])])),
+            do(send(l_values, jm_add, [l_time])),
+            do(send(l_values, jm_add, [l_time])),
+            do(sup(this, 'JcAbSqlBean', jm_insert, [l_values])),
+            if(send(sf('JcLogConfigTypes', 'LOGGING'), jm_contains, [fld(scall('JcLogConfigTypeFactory', jm_getInstance, []), f_SQLLOGGING)]), [
+                do(send(fld(this, f_logUtil_TransactionEntity), jm_putF, [fld(fld(this, f_commonStrings), f_SUCCESS), this, "add"]))], [])], [c(['JcException'], l_e, [
+            if(send(sf('JcLogConfigTypes', 'LOGGING'), jm_contains, [fld(scall('JcLogConfigTypeFactory', jm_getInstance, []), f_SQLLOGGING)]), [
+                do(send(fld(this, f_logUtil_TransactionEntity), jm_put, [fld(fld(this, f_commonStrings), f_FAILURE), this, "add", l_e]))], [])])], none)]).
+
+    
+jmethod('JcTransactionEntity', i, jm_createTableStatement, [],
+    [nop,
+        local(l_paymentTransactionKeysFactory, scall('JcPaymentTransactionKeysFactory', jm_getInstance, [])),
+        local(l_stringBuffer, new('JcStringMaker', [])),
+        do(send(l_stringBuffer, jm_append, [fld(fld(this, f_sqlStrings), f_CREATE_TABLE)])),
+        do(send(l_stringBuffer, jm_append, [fld(this, f_tableName_TransactionEntity)])),
+        do(send(l_stringBuffer, jm_append, [fld(fld(this, f_sqlStrings), f_START)])),
+        do(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(send(l_stringBuffer, jm_append, [sf('JcOrderData', 'ID')]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [sf('JcUserData', 'USERNAME')]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_TRXTYPE), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_TENDER), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_ACCT), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_EXPDATE), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_AMT), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_AUTHCODE), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_MICR), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_CHECKNUM), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_NAME), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_STREET), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_CITY), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_STATE), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_ZIP), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_DL), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_EMAIL), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_COMMENT1), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_COMMENT2), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_ORIGID), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_PONUM), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_DESC), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_DESC1TO4), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_INVNUM), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_SHIPTOZIP), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_SWIPE), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_TAXAMT), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_COMMCARD), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_DUTYAMT), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_FREIGHTAMT), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_ORDERDATE), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_TAXEXEMPT), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_COUNTRYCODE), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_CUSTCODE), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_CVV2), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_ABA), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_ACCTTYPE), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_DISCOUNT), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_FIRSTNAME), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_LASTNAME), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_SHIPFROMZIP), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_PRENOTE), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_CHKTYPE), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_DOB), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_PHONENUM), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_SS), jm_toString, [])]), jm_append, [" VARCHAR(30) NOT NULL,"]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_COMPANYNAME), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_COUNTRY), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_SHIPTOCITY), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_SHIPTOFIRSTNAME), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_SHIPTOLASTNAME), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_SHIPTOSTATE), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_SHIPTOSTREET), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_SPECIAL1), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_SPECIAL2), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [send(fld(l_paymentTransactionKeysFactory, f_SPECIAL3), jm_toString, [])]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_CHAR_COLUMN_NOT_NULL)]), jm_append, [fld(scall('JcEntryData', jm_getInstance, []), f_LASTMODIFIED)]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_BIG_INT_UNSIGNED_NOT_NULL)]), jm_append, [fld(scall('JcEntryData', jm_getInstance, []), f_TIMECREATED)]), jm_append, [fld(fld(this, f_sqlTypeStrings), f_MAX_BIG_INT_UNSIGNED_NOT_NULL)]), jm_append, [fld(fld(this, f_sqlStrings), f_PRIMARY_KEY)]), jm_append, [sf('JcOrderData', 'ID')]), jm_append, [fld(fld(this, f_sqlStrings), f_END)])),
+        ret(send(l_stringBuffer, jm_toString, []))]).
+
+    
+jmethod('JcTransactionEntity', i, jm_createTable, [],
+    [nop,
+        ret(sup(this, 'JcAbSqlBean', jm_createTable, [send(this, jm_createTableStatement, [])]))]).
+
+    
+jmethod('JcTransactionEntity', i, jm_dropTable, [],
+    [nop,
+        ret(sup(this, 'JcAbSqlBean', jm_dropTable, []))]).
+

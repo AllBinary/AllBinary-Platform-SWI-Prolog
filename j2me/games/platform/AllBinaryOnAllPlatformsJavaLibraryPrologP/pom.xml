@@ -1,0 +1,72 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>AllBinaryOnAllPlatformsJavaLibraryPOMProlog</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>AllBinaryOnAllPlatformsJavaLibraryPOMProlog</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        <module>../j2me/HTMLForJ2MEJavaLibraryPrologM</module>
+        -->
+        
+        <module>../../../games/PreGameJ2MEJavaLibraryPrologP</module>
+        <module>../../GameJ2MELibraryPrologP</module>
+        <module>../../CombatGameJavaLibraryPOPrologM</module>
+        <module>../../AdvancedCombatGameJavaLibraryPrologP</module>
+        
+        <module>../j2me/AllBinaryOnJ2MEBasePlatformJavaLibraryPrologM</module>
+        
+        <!--<module>../j2me/AllBinaryOnJ2MEPlatformJavaLibraryPrologM</module>-->
+        
+        <module>../j2se/AllBinaryOnJ2SEBasePlatformJavaLibraryPrologM</module>
+        
+        <!--
+        <module>../j2se/AllBinaryOnJ2SEPlatformJavaLibraryPrologM</module>
+        
+        <module>../html/AllBinaryOnHTMLBasePlatformJavaLibraryPrologM</module>
+        <module>../html/AllBinaryOnHTMLPlatformJavaLibraryPrologM</module>
+
+        <module>../android/AllBinaryOnAndroidBasePlatformJavaLibraryPrologM</module>
+        <module>../android/AllBinaryOnAndroidBasePlatformDependenciesJavaLibraryPrologM</module>
+        <module>../android/AllBinaryOnAndroidPlatformJavaLibraryPrologM</module>
+        <module>../android/AllBinaryOnAndroidPlatformDependenciesJavaLibraryPrologM</module>
+        
+        -->
+        
+        <module>../AllBinaryOptionalBasePlatformJavaLibraryPrologM</module>
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+

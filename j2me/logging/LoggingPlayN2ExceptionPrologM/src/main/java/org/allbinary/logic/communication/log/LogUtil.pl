@@ -1,0 +1,63 @@
+% Generated Code Do Not Modify
+
+jclass('JcLogUtil', 'JObject', [], [f_logFormatUtil = null, f_LOG_SUCCESS = null], ['instance' = null], 'org.allbinary.logic.communication.log', class).
+
+jmethod('JcLogUtil', s, jclinit, [],
+    [nop,
+        set(sf('JcLogUtil', 'instance'), new('JcLogUtil', []))]).
+
+    
+jmethod('JcLogUtil', s, jm_getInstance, [],
+    [nop,
+        ret(sf('JcLogUtil', 'instance'))]).
+
+    
+jmethod('JcLogUtil', s, jnew, [],
+    [ret(alloc('JcLogUtil', jinit_JcLogUtil, [], false))]).
+
+jmethod('JcLogUtil', i, jinit_JcLogUtil, [],
+    [nop,
+        do(nv(this, 'JObject', jinit_JObject, [])),
+        set(fld(this, f_logFormatUtil), scall('JcLogFormatUtil', jm_getInstance, [])),
+        set(fld(this, f_LOG_SUCCESS), "org.allbinary: ")]).
+
+    
+jmethod('JcLogUtil', i, jm_putL, [l_log],
+    [nop,
+        if(eq(l_log, null), [
+            ret], []),
+        local(l_specialMessage, send(l_log, jm_getSpecialMessage, [])),
+        local(l_anyType, send(l_log, jm_getObject, [])),
+        local(l_functionName, send(l_log, jm_getFunctionName, [])),
+        local(l_exception, send(l_log, jm_getThrowable, [])),
+        do(send(this, jm_put, [l_specialMessage, l_anyType, l_functionName, l_exception]))]).
+
+    
+jmethod('JcLogUtil', i, jm_putF, [l_specialMessage, l_anyType, l_functionName],
+    [nop,
+        local(l_className, scall('JcPreLogUtil', jm_getClassName, [l_anyType])),
+        if(eq(l_className, null), [
+            set(l_className, fld(scall('JcCommonStrings', jm_getInstance, []), f_EMPTY))], []),
+        local(l_message, send(fld(this, f_logFormatUtil), jm_getS, [l_className, l_functionName, l_specialMessage])),
+        local(l_playN, scall('JcPlayN', jm_getInstance, [])),
+        do(send(send(l_playN, jm_log, []), jm_debug, [cat(str(fld(this, f_LOG_SUCCESS)), str(l_message))]))]).
+
+    
+jmethod('JcLogUtil', i, jm_putFS, [l_specialMessage, l_className, l_functionName],
+    [nop,
+        local(l_message, send(fld(this, f_logFormatUtil), jm_getS, [l_className, l_functionName, l_specialMessage])),
+        local(l_playN, scall('JcPlayN', jm_getInstance, [])),
+        do(send(send(l_playN, jm_log, []), jm_debug, [cat(str(fld(this, f_LOG_SUCCESS)), str(l_message))]))]).
+
+    
+jmethod('JcLogUtil', i, jm_put, [l_specialMessage, l_anyType, l_functionName, l_exception],
+    [nop,
+        local(l_className, scall('JcPreLogUtil', jm_getClassName, [l_anyType])),
+        if(eq(l_className, null), [
+            set(l_className, fld(scall('JcCommonStrings', jm_getInstance, []), f_EMPTY))], []),
+        local(l_message, send(fld(this, f_logFormatUtil), jm_get, [l_className, l_functionName, l_specialMessage, l_exception])),
+        local(l_playN, scall('JcPlayN', jm_getInstance, [])),
+        if(ne(l_exception, null), [
+            do(send(send(l_playN, jm_log, []), jm_error, [cat(str(fld(this, f_LOG_SUCCESS)), str(l_message)), l_exception]))], [
+            do(send(send(l_playN, jm_log, []), jm_debug, [cat(str(fld(this, f_LOG_SUCCESS)), str(l_message))]))])]).
+

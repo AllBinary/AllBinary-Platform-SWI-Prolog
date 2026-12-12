@@ -1,0 +1,112 @@
+% Generated Code Do Not Modify
+
+jclass('JcUpdateOrderHelper', 'JcTagHelper', [], [f_logUtil = null, f_request = null, f_entryId = null, f_orderId = null, f_userName = null, f_storeName = null, f_shipDate = null, f_orderDate = null, f_transDate = null, f_cancelDate = null, f_status = null, f_paymentMethod = null, f_name = null, f_type = null, f_expiration = null, f_number = null, f_encryption = null, f_billingName = null, f_billingStreet = null, f_billingCity = null, f_billingState = null, f_billingCode = null, f_billingCountry = null, f_shippingName = null, f_shippingStreet = null, f_shippingCity = null, f_shippingState = null, f_shippingCode = null, f_shippingCountry = null, f_shippingMethodName = null, f_subTotal = null, f_shippingCost = null, f_tax = null, f_total = null, f_special = null, f_userComment = null, f_userCancelComment = null, f_storeComment = null, f_storeCancelComment = null], [], 'admin.taghelpers', class).
+
+jmethod('JcUpdateOrderHelper', s, jclinit, [],
+    [nop,
+        do(scall('JcTagHelper', jclinit, []))]).
+
+    
+jmethod('JcUpdateOrderHelper', s, jnew, [l_hashMap, l_pageContext],
+    [ret(alloc('JcUpdateOrderHelper', jinit_JcUpdateOrderHelper, [l_hashMap, l_pageContext], false))]).
+
+jmethod('JcUpdateOrderHelper', i, jinit_JcUpdateOrderHelper, [l_hashMap, l_pageContext],
+    [nop,
+        do(nv(this, 'JcTagHelper', jinit_JcTagHelper, [])),
+        set(fld(this, f_logUtil), scall('JcLogUtil', jm_getInstance, [])),
+        set(fld(this, f_request), send(l_pageContext, jm_getRequest, [])),
+        do(send(this, jm_getFormData, []))]).
+
+    
+jmethod('JcUpdateOrderHelper', i, jm_getFormData, [],
+    [nop,
+        set(fld(this, f_entryId), send(fld(this, f_request), jm_getParameter, [fld(scall('JcEntryData', jm_getInstance, []), f_ID)])),
+        set(fld(this, f_orderId), send(fld(this, f_request), jm_getParameter, [sf('JcOrderData', 'ID')])),
+        set(fld(this, f_userName), send(fld(this, f_request), jm_getParameter, [sf('JcUserData', 'USERNAME')])),
+        set(fld(this, f_storeName), send(fld(this, f_request), jm_getParameter, [fld(scall('JcStoreFrontData', jm_getInstance, []), f_NAME)])),
+        set(fld(this, f_shipDate), send(fld(this, f_request), jm_getParameter, [sf('JcOrderHistoryData', 'SHIPPEDDATE')])),
+        set(fld(this, f_orderDate), send(fld(this, f_request), jm_getParameter, [sf('JcOrderHistoryData', 'ORDERDATE')])),
+        set(fld(this, f_transDate), send(fld(this, f_request), jm_getParameter, [sf('JcOrderHistoryData', 'TRANSDATE')])),
+        set(fld(this, f_cancelDate), send(fld(this, f_request), jm_getParameter, [sf('JcOrderHistoryData', 'CANCELDATE')])),
+        set(fld(this, f_status), send(fld(this, f_request), jm_getParameter, [sf('JcOrderHistoryData', 'STATUS')])),
+        set(fld(this, f_paymentMethod), send(fld(this, f_request), jm_getParameter, [sf('JcPaymentData', 'METHOD')])),
+        set(fld(this, f_name), send(fld(this, f_request), jm_getParameter, [sf('JcPaymentData', 'NAME')])),
+        set(fld(this, f_type), send(fld(this, f_request), jm_getParameter, [sf('JcPaymentData', 'TYPE')])),
+        set(fld(this, f_expiration), send(fld(this, f_request), jm_getParameter, [sf('JcPaymentData', 'EXPIRATION')])),
+        set(fld(this, f_number), send(fld(this, f_request), jm_getParameter, [sf('JcPaymentData', 'NUMBER')])),
+        set(fld(this, f_encryption), send(fld(this, f_request), jm_getParameter, [fld(scall('JcEntryData', jm_getInstance, []), f_ENCRYPTION)])),
+        set(fld(this, f_billingName), send(fld(this, f_request), jm_getParameter, [sf('JcBillingAddressData', 'NAME')])),
+        set(fld(this, f_billingStreet), send(fld(this, f_request), jm_getParameter, [sf('JcBillingAddressData', 'STREET')])),
+        set(fld(this, f_billingCity), send(fld(this, f_request), jm_getParameter, [sf('JcBillingAddressData', 'CITY')])),
+        set(fld(this, f_billingState), send(fld(this, f_request), jm_getParameter, [sf('JcBillingAddressData', 'STATE')])),
+        set(fld(this, f_billingCode), send(fld(this, f_request), jm_getParameter, [sf('JcBillingAddressData', 'CODE')])),
+        set(fld(this, f_billingCountry), send(fld(this, f_request), jm_getParameter, [sf('JcBillingAddressData', 'COUNTRY')])),
+        set(fld(this, f_shippingName), send(fld(this, f_request), jm_getParameter, [sf('JcShippingAddressData', 'NAME')])),
+        set(fld(this, f_shippingStreet), send(fld(this, f_request), jm_getParameter, [sf('JcShippingAddressData', 'STREET')])),
+        set(fld(this, f_shippingCity), send(fld(this, f_request), jm_getParameter, [sf('JcShippingAddressData', 'CITY')])),
+        set(fld(this, f_shippingState), send(fld(this, f_request), jm_getParameter, [sf('JcShippingAddressData', 'STATE')])),
+        set(fld(this, f_shippingCode), send(fld(this, f_request), jm_getParameter, [sf('JcShippingAddressData', 'CODE')])),
+        set(fld(this, f_shippingCountry), send(fld(this, f_request), jm_getParameter, [sf('JcShippingAddressData', 'COUNTRY')])),
+        set(fld(this, f_shippingMethodName), send(fld(this, f_request), jm_getParameter, [sf('JcShippingMethodData', 'NAME')])),
+        set(fld(this, f_subTotal), send(fld(this, f_request), jm_getParameter, [sf('JcOrderHistoryData', 'SUBTOTAL')])),
+        set(fld(this, f_shippingCost), send(fld(this, f_request), jm_getParameter, [sf('JcOrderHistoryData', 'SHIPPINGCOST')])),
+        set(fld(this, f_tax), send(fld(this, f_request), jm_getParameter, [sf('JcOrderHistoryData', 'TAX')])),
+        set(fld(this, f_total), send(fld(this, f_request), jm_getParameter, [sf('JcOrderHistoryData', 'TOTAL')])),
+        set(fld(this, f_special), send(fld(this, f_request), jm_getParameter, [fld(scall('JcEntryData', jm_getInstance, []), f_SPECIAL)])),
+        set(fld(this, f_userComment), send(fld(this, f_request), jm_getParameter, [sf('JcOrderData', 'CUSTOMERCOMMENT')])),
+        set(fld(this, f_userCancelComment), send(fld(this, f_request), jm_getParameter, [sf('JcOrderData', 'CUSTOMERCANCELCOMMENT')])),
+        set(fld(this, f_storeComment), send(fld(this, f_request), jm_getParameter, [sf('JcOrderData', 'STORECOMMENT')])),
+        set(fld(this, f_storeCancelComment), send(fld(this, f_request), jm_getParameter, [sf('JcOrderData', 'STORECANCELCOMMENT')]))]).
+
+    
+jmethod('JcUpdateOrderHelper', i, jm_update, [],
+    [nop,
+        try([
+            local(l_success, "Successful update"),
+            local(l_orderHashMap, send(scall('JcStdUtil', jm_getInstance, []), jm_createHashMap, [])),
+            local(l_whereHashMap, send(scall('JcStdUtil', jm_getInstance, []), jm_createHashMap, [])),
+            do(send(l_orderHashMap, jm_put, [fld(scall('JcEntryData', jm_getInstance, []), f_ID), fld(this, f_entryId)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderData', 'ID'), fld(this, f_orderId)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcUserData', 'USERNAME'), fld(this, f_userName)])),
+            do(send(l_orderHashMap, jm_put, [fld(scall('JcStoreFrontData', jm_getInstance, []), f_NAME), fld(this, f_storeName)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderHistoryData', 'SHIPPEDDATE'), fld(this, f_shipDate)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderHistoryData', 'ORDERDATE'), fld(this, f_orderDate)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderHistoryData', 'TRANSDATE'), fld(this, f_transDate)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderHistoryData', 'CANCELDATE'), fld(this, f_cancelDate)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderHistoryData', 'STATUS'), fld(this, f_status)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcPaymentData', 'METHOD'), fld(this, f_paymentMethod)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcPaymentData', 'NAME'), fld(this, f_name)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcPaymentData', 'TYPE'), fld(this, f_type)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcPaymentData', 'EXPIRATION'), fld(this, f_expiration)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcBillingAddressData', 'NAME'), fld(this, f_billingName)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcBillingAddressData', 'STREET'), fld(this, f_billingStreet)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcBillingAddressData', 'CITY'), fld(this, f_billingCity)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcBillingAddressData', 'STATE'), fld(this, f_billingState)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcBillingAddressData', 'CODE'), fld(this, f_billingCode)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcBillingAddressData', 'COUNTRY'), fld(this, f_billingCountry)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcShippingAddressData', 'NAME'), fld(this, f_shippingName)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcShippingAddressData', 'STREET'), fld(this, f_shippingStreet)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcShippingAddressData', 'CITY'), fld(this, f_shippingCity)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcShippingAddressData', 'STATE'), fld(this, f_shippingState)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcShippingAddressData', 'CODE'), fld(this, f_shippingCode)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcShippingAddressData', 'COUNTRY'), fld(this, f_shippingCountry)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcShippingMethodData', 'NAME'), fld(this, f_shippingMethodName)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderHistoryData', 'SUBTOTAL'), fld(this, f_subTotal)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderHistoryData', 'SHIPPINGCOST'), fld(this, f_shippingCost)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderHistoryData', 'TAX'), fld(this, f_tax)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderHistoryData', 'TOTAL'), fld(this, f_total)])),
+            do(send(l_orderHashMap, jm_put, [fld(scall('JcEntryData', jm_getInstance, []), f_SPECIAL), fld(this, f_special)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderData', 'CUSTOMERCOMMENT'), fld(this, f_userComment)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderData', 'CUSTOMERCANCELCOMMENT'), fld(this, f_userCancelComment)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderData', 'STORECOMMENT'), fld(this, f_storeComment)])),
+            do(send(l_orderHashMap, jm_put, [sf('JcOrderData', 'STORECANCELCOMMENT'), fld(this, f_storeCancelComment)])),
+            do(send(l_whereHashMap, jm_put, [sf('JcOrderData', 'ID'), fld(this, f_orderId)])),
+            do(send(scall('JcOrderHistoryEntityFactory', jm_getInstance, []), jm_update, [l_whereHashMap, l_orderHashMap])),
+            if(send(sf('JcLogConfigTypes', 'LOGGING'), jm_contains, [fld(scall('JcLogConfigTypeFactory', jm_getInstance, []), f_SQLTAGS)]), [
+                do(send(fld(this, f_logUtil), jm_putF, [l_success, this, "update()"]))], []),
+            ret(l_success)], [c(['JcException'], l_e, [
+            local(l_error, "Failed to update order table"),
+            if(send(sf('JcLogConfigTypes', 'LOGGING'), jm_contains, [fld(scall('JcLogConfigTypeFactory', jm_getInstance, []), f_SQLTAGSERROR)]), [
+                do(send(fld(this, f_logUtil), jm_put, [fld(fld(this, f_commonStrings), f_EXCEPTION), this, "update()", l_e]))], []),
+            ret(l_error)])], none)]).
+

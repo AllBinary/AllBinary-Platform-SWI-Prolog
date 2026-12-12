@@ -1,0 +1,147 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPProlog</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPProlog</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryPrologP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryPrologM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryPrologM</module>        
+
+        <module>../data/DataTableInterfacesPrologM</module>
+        
+        <module>../QueueJavaLibraryPrologM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryPrologM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryPrologM</module>
+
+        <module>../JavaUtilLibraryPrologM</module>
+        <module>../NullInitInfoJavaLibraryPrologM</module>        
+        <module>../InitInfoJavaLibraryPrologM</module>
+        <module>../PreLoaderHttpJavaLibraryPrologM</module>
+        
+        <module>../TagsBaseJavaLibraryPrologM</module>
+        <module>../CustomLoaderJavaLibraryPrologM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryPrologM</module>
+        <module>../logic/data/file/FileJavaLibraryPrologM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryPrologM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryPrologM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryPrologM</module>
+
+        <module>../VisualStyleJavaLibraryPrologM</module>
+
+        <module>../ConfigurationJavaLibraryPrologM</module>
+
+        <module>../VisualTransformBaseJavaLibraryPrologM</module>
+
+        <module>../CategoryBaseJavaLibraryPrologM</module>
+        <module>../CategoryJavaLibraryPrologM</module>
+
+        <module>../UserJavaLibraryPrologM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryPrologM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryPrologM</module>
+        <module>../PaymentGatewayJavaLibraryPrologM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryPrologM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryPrologM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryPrologM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryPrologM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryPrologM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryPrologM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryPrologM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryPrologM</module>
+        <module>../data/EntityVisualTransformJavaLibraryPrologM</module>
+        <module>../data/EntityUserJavaLibraryPrologM</module>
+        <module>../data/EntityWorkflowJavaLibraryPrologM</module>
+
+        <module>../SMTPConfigurationJavaLibraryPrologM</module>
+        <module>../SMTPBaseJavaLibraryPrologM</module>
+
+        <module>../VisualTransformJavaLibraryPrologM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryPrologM</module>
+        <module>../GatewayJavaLibraryPrologM</module>
+        
+        <module>../WorkflowBaseJavaLibraryPrologM</module>
+        <module>../WorkflowJavaLibraryPrologM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryPrologM</module>
+        <module>../BlisketPreVOJavaLibraryPrologM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryPrologM</module>
+
+        <module>../UserCommerceJavaLibraryPrologM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryPrologM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryPrologM</module>
+        <module>../BlisketBaseJavaLibraryPrologM</module>
+
+        <module>../logging/LoggingGAEAllPrologM</module>
+        <module>../BlisketJavaLibraryPrologM</module>
+        
+    </modules>
+
+</project>
+
